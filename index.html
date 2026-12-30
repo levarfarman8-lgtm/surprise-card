@@ -3,136 +3,171 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#1e3a5f" />
   <link rel="manifest" href="manifest.json" />
-  <title>سوپڕایزی تایبەت</title>
+  <title>مەتەڵ و نوکتەی کوردی — لێڤار</title>
   <style>
     *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;display:grid;place-items:center;overflow-x:hidden;font-family:sans-serif;color:#f8fafc;background:linear-gradient(-45deg,#0f172a,#312e81,#701a75,#0f766e);background-size:400% 400%;animation:bgMove 12s ease infinite;padding:18px}
-    @keyframes bgMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-    .card{width:min(92vw,440px);padding:32px 24px 24px;border-radius:26px;background:rgba(15,23,42,.74);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.16);box-shadow:0 24px 60px rgba(0,0,0,.45);text-align:center;animation:popIn .7s cubic-bezier(.2,1.2,.4,1)}
-    @keyframes popIn{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
-    h1{margin:0 0 8px;font-size:1.6rem}
-    p{margin:0 0 20px;color:#cbd5e1;line-height:1.7}
-    .quote-box{height:124px;overflow-y:auto;display:flex;align-items:center;justify-content:center;padding:16px;border-radius:18px;background:rgba(255,255,255,.07);font-size:1.15rem;line-height:1.85;color:#fde68a;transition:opacity .22s ease,transform .22s ease}
-    .fade{opacity:0;transform:translateY(8px)}
-    .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
-    button{padding:12px 18px;border:0;border-radius:14px;font-weight:700;cursor:pointer;font-size:.96rem;transition:transform .15s ease}
-    button:active{transform:scale(.96)}
-    #nextBtn{background:#f59e0b;color:#0f172a}
-    #copyBtn{background:rgba(255,255,255,.14);color:#f8fafc}
-    .footer-bar{margin-top:20px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.86rem;color:#cbd5e1}
-    .footer-tools{display:flex;gap:8px}
-    .icon-btn{padding:7px 11px;border-radius:10px;background:rgba(255,255,255,.1);color:#f8fafc;font-size:.85rem}
-    .panel{display:none;margin-top:14px;padding:14px;border-radius:16px;background:rgba(2,6,23,.55);border:1px solid rgba(255,255,255,.12);text-align:right;font-size:.92rem;line-height:1.7;color:#e2e8f0}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;overflow-x:hidden;font-family:sans-serif;color:#f8fafc;padding:18px;background:#16324f}
+    .scene{position:fixed;inset:0;z-index:-2;overflow:hidden;background:linear-gradient(180deg,#2563eb 0%,#7dd3fc 42%,#fde68a 72%,#3f6212 73%,#1a2e05 100%)}
+    .sun{position:fixed;top:9%;left:14%;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,#fffbeb 0%,#fbbf24 45%,rgba(245,158,11,0) 72%);filter:blur(2px);animation:sunPulse 7s ease-in-out infinite}
+    @keyframes sunPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+    .cloud{position:fixed;top:16%;width:260px;height:68px;border-radius:999px;background:rgba(255,255,255,.55);filter:blur(10px);animation:cloudMove 34s linear infinite}
+    .cloud.c2{top:24%;width:340px;height:78px;opacity:.42;animation-duration:48s;animation-delay:-18s}
+    @keyframes cloudMove{0%{transform:translateX(-35vw)}100%{transform:translateX(115vw)}}
+    .mountains{position:fixed;inset:auto 0 0 0;height:56vh;width:100%;z-index:-1;animation:drift 18s ease-in-out infinite alternate}
+    @keyframes drift{from{transform:scale(1.03) translateX(-1.5%)}to{transform:scale(1.07) translateX(1.5%)}}
+    .card{width:min(94vw,470px);padding:28px 22px 20px;border-radius:26px;background:rgba(15,23,42,.74);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.2);box-shadow:0 24px 60px rgba(0,0,0,.45);text-align:center}
+    h1{margin:0 0 6px;font-size:1.55rem}
+    .sub{margin:0 0 16px;color:#e2e8f0;font-size:.95rem}
+    .tabs{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
+    .tab{padding:9px 18px;border:0;border-radius:12px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.14);color:#f8fafc}
+    .tab.active{background:#f59e0b;color:#0f172a}
+    .box{min-height:132px;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:18px;border-radius:18px;background:rgba(255,255,255,.08);line-height:1.85;font-size:1.12rem;color:#fef3c7}
+    .answer{display:none;color:#86efac;font-weight:700;font-size:1rem}
+    .answer.show{display:block}
+    .actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+    .btn{padding:11px 16px;border:0;border-radius:13px;font-weight:700;cursor:pointer}
+    .primary{background:#f59e0b;color:#0f172a}
+    .ghost{background:rgba(255,255,255,.16);color:#f8fafc}
+    .footer-bar{margin-top:18px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.85rem;color:#e2e8f0}
+    .tools{display:flex;gap:6px}
+    .tool{padding:6px 10px;border:0;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}
+    .panel{display:none;margin-top:12px;padding:12px;border-radius:14px;background:rgba(2,6,23,.65);text-align:right;font-size:.9rem;line-height:1.7}
     .panel.show{display:block}
-    .panel ul{margin:8px 0 0;padding-right:18px}
-    .panel li{margin-bottom:6px}
-    .spark{position:fixed;pointer-events:none;font-size:20px;animation:fly 1.1s ease-out forwards}
-    @keyframes fly{0%{opacity:1;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.4)}}
+    .panel ul{margin:6px 0 0;padding-right:18px}
+    .panel li{margin-bottom:5px}
   </style>
 </head>
 <body>
+  <div class="scene"></div>
+  <div class="sun"></div>
+  <div class="cloud"></div>
+  <div class="cloud c2"></div>
+  <svg class="mountains" viewBox="0 0 1200 500" preserveAspectRatio="none">
+    <polygon points="0,500 180,150 360,330 560,110 790,340 1010,170 1200,500" fill="#cbd5e1" opacity=".75"/>
+    <polygon points="560,110 475,205 530,220 575,180 630,225 660,195" fill="#ffffff"/>
+    <polygon points="180,150 115,245 170,255 210,210 250,250" fill="#ffffff"/>
+    <polygon points="0,500 260,290 520,420 820,270 1200,500" fill="#365314"/>
+    <polygon points="0,500 350,380 720,440 1200,360 1200,500" fill="#1a2e05"/>
+  </svg>
+
   <div class="card">
-    <h1>دیارییەک بۆ دڵخۆشیت</h1>
-    <p>هەر کاتێک دوگمەکە دابگریت، وتەیەکی نوێ و سوپڕایزێک دەردەکەوێت.</p>
-    <div id="quote" class="quote-box">دوگمەی «وتەی تر» دابگرە تا یەکەم وتە بکرێتەوە.</div>
+    <h1>مەتەڵ و نوکتەی کوردی</h1>
+    <p class="sub">کوردەواری، خۆش و سوپڕایز بۆ هاوڕێکانت</p>
+
+    <div class="tabs">
+      <button id="tabRiddles" class="tab active" type="button">مەتەڵ</button>
+      <button id="tabJokes" class="tab" type="button">نوکتە</button>
+    </div>
+
+    <div class="box">
+      <div id="mainText">دوگمەی «دواتر» دابگرە بۆ دەستپێکردن.</div>
+      <div id="answerText" class="answer"></div>
+    </div>
+
     <div class="actions">
-      <button id="nextBtn">وتەی تر</button>
-      <button id="copyBtn">کۆپی وتە</button>
+      <button id="nextBtn" class="btn primary" type="button">دواتر</button>
+      <button id="revealBtn" class="btn ghost" type="button">وەڵام</button>
+      <button id="copyBtn" class="btn ghost" type="button">کۆپی</button>
     </div>
 
     <div class="footer-bar">
       <span>دروست کراوە لەلایەن لێڤار</span>
-      <div class="footer-tools">
-        <button id="settingsBtn" class="icon-btn" type="button" title="سێتینگ">⚙️</button>
-        <button id="helpBtn" class="icon-btn" type="button" title="یارمەتی">؟</button>
-        <button id="listBtn" class="icon-btn" type="button" title="لیستی وتەکان">📜</button>
+      <div class="tools">
+        <button id="settingsBtn" class="tool" type="button" title="سێتینگ">⚙️</button>
+        <button id="helpBtn" class="tool" type="button" title="یارمەتی">؟</button>
+        <button id="listBtn" class="tool" type="button" title="لیست">📜</button>
       </div>
     </div>
 
-    <div id="settingsPanel" class="panel">
-      <strong>سێتینگ:</strong> بەشی ڕێکخستنی تایبەت (بۆ هەنگاوەکانی داهاتوو ئامادەیە).
-    </div>
-    <div id="helpPanel" class="panel">
-      <strong>یارمەتی (؟):</strong> «وتەی تر» بۆ گۆڕینی وتە، «کۆپی وتە» بۆ کۆپیکردن، و «📜» بۆ بینینی لیستی وتەکان.
-    </div>
-    <div id="listPanel" class="panel">
-      <strong>لیستی وتەکان:</strong>
-      <ul id="quotesList"></ul>
-    </div>
+    <div id="settingsPanel" class="panel"><strong>سێتینگ:</strong> دیمەنی شاخ و هەوری جوڵاو چالاکە؛ بۆ دانانی وێنەی فۆتۆی خۆت (`bg.jpg`) لە هەنگاوی داهاتوو دەیبەستینەوە.</div>
+    <div id="helpPanel" class="panel"><strong>یارمەتی (؟):</strong> لە نێوان «مەتەڵ» و «نوکتە» بگۆڕە؛ لە مەتەڵدا «وەڵام» دابگرە بۆ بینینی چارەسەر.</div>
+    <div id="listPanel" class="panel"><strong id="listTitle">لیست:</strong><ul id="listItems"></ul></div>
   </div>
 
   <script>
-    const quotes = [
-      "هیوای ڕۆژێکی پڕ لە خۆشی و هەواڵی خۆش بۆ تۆ.",
-      "بوونی تۆ لە ژیاندا خۆی بەسە بۆ ئەوەی هۆکارێک هەبێت بۆ پێکەنین.",
-      "هەنگاوەکانت پڕ بێت لە سەرکەوتن و دڵت هەمیشە ئارام بێت.",
-      "باشترین ڕۆژەکان هێشتا لە ڕێگادان؛ بەردەوام بە."
-    ];
+    const data = {
+      riddles: [
+        { q: "چییە بێ دەنگ دەڕوات، لە شاخ و دۆڵ دەدات، بەڵام نە پێی هەیە نە دەست؟", a: "با / شەماڵ" },
+        { q: "کۆشکی سپی بێ دەرگا و بێ پەنجەرە چییە؟", a: "هێلکە" },
+        { q: "شەو و ڕۆژ دەڕوات و لە جێی خۆی دەمێنێتەوە؟", a: "کاتژمێر" },
+        { q: "بە ڕۆژ دەخەوێت و بە شەو بەخەبەرە، چییە؟", a: "ئەستێرە" }
+      ],
+      jokes: [
+        { q: "پیاوێک دەچێتە لای دکتۆر دەڵێت: دکتۆر هەموو شەوێک خەون بە مێروولەوە دەبینم. دکتۆر دەڵێت: ئەم حەبە بخۆ. دەڵێت: سبەی دەیکەم، ئەمڕۆ تۆزێک ماندووم!", a: "" },
+        { q: "مامۆستا وتی: کێ دەڵێت ئاو لە چییەوە دروست دەبێت؟ قوتابییەک وتی: لە بەفر کە بتوێتەوە!", a: "" },
+        { q: "هاوڕێیەک وتی: ئەمڕۆ زۆر سەرقاڵم، تەنانەت کاتم نییە بڵێم کاتم نییە!", a: "" }
+      ]
+    };
+
+    let mode = 'riddles';
     let idx = -1;
-    const quoteEl = document.getElementById('quote');
-    const nextBtn = document.getElementById('nextBtn');
-    const copyBtn = document.getElementById('copyBtn');
+    const mainText = document.getElementById('mainText');
+    const answerText = document.getElementById('answerText');
+    const revealBtn = document.getElementById('revealBtn');
+    const tabRiddles = document.getElementById('tabRiddles');
+    const tabJokes = document.getElementById('tabJokes');
+    const listItems = document.getElementById('listItems');
+    const listTitle = document.getElementById('listTitle');
+
+    function renderList() {
+      listItems.innerHTML = '';
+      const arr = data[mode];
+      listTitle.textContent = mode === 'riddles' ? 'لیستی مەتەڵەکان:' : 'لیستی نوکتەکان:';
+      arr.forEach((item, i) => {
+        const li = document.createElement('li');
+        li.textContent = `${i + 1}. ${item.q}` + (item.a ? ` — (${item.a})` : '');
+        listItems.appendChild(li);
+      });
+    }
+
+    function setMode(nextMode) {
+      mode = nextMode;
+      idx = -1;
+      tabRiddles.classList.toggle('active', mode === 'riddles');
+      tabJokes.classList.toggle('active', mode === 'jokes');
+      revealBtn.style.display = mode === 'riddles' ? 'inline-block' : 'none';
+      answerText.classList.remove('show');
+      answerText.textContent = '';
+      mainText.textContent = mode === 'riddles' ? 'دوگمەی «دواتر» دابگرە بۆ مەتەڵێک.' : 'دوگمەی «دواتر» دابگرە بۆ نوکتەیەک.';
+      renderList();
+    }
+
+    tabRiddles.addEventListener('click', () => setMode('riddles'));
+    tabJokes.addEventListener('click', () => setMode('jokes'));
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      const arr = data[mode];
+      idx = (idx + 1) % arr.length;
+      mainText.textContent = arr[idx].q;
+      answerText.classList.remove('show');
+      answerText.textContent = arr[idx].a ? `وەڵام: ${arr[idx].a}` : '';
+    });
+
+    revealBtn.addEventListener('click', () => {
+      if (answerText.textContent) answerText.classList.toggle('show');
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      const text = answerText.classList.contains('show') ? `${mainText.textContent}\n${answerText.textContent}` : mainText.textContent;
+      try { await navigator.clipboard.writeText(text); } catch {}
+    });
+
     const panels = {
       settings: document.getElementById('settingsPanel'),
       help: document.getElementById('helpPanel'),
       list: document.getElementById('listPanel')
     };
-
-    const listEl = document.getElementById('quotesList');
-    quotes.forEach((q, i) => {
-      const li = document.createElement('li');
-      li.textContent = `${i + 1}. ${q}`;
-      listEl.appendChild(li);
-    });
-
     function togglePanel(name) {
-      Object.entries(panels).forEach(([k, el]) => {
-        el.classList.toggle('show', k === name && !el.classList.contains('show'));
-      });
+      Object.entries(panels).forEach(([k, el]) => el.classList.toggle('show', k === name && !el.classList.contains('show')));
     }
-
     document.getElementById('settingsBtn').addEventListener('click', () => togglePanel('settings'));
     document.getElementById('helpBtn').addEventListener('click', () => togglePanel('help'));
     document.getElementById('listBtn').addEventListener('click', () => togglePanel('list'));
 
-    function burst(x, y) {
-      for (let i = 0; i < 8; i++) {
-        const s = document.createElement('div');
-        s.className = 'spark';
-        s.textContent = i % 2 ? '✨' : '💛';
-        const angle = (Math.PI * 2 * i) / 8;
-        s.style.left = x + 'px';
-        s.style.top = y + 'px';
-        s.style.setProperty('--dx', Math.cos(angle) * 75 + 'px');
-        s.style.setProperty('--dy', Math.sin(angle) * 75 + 'px');
-        document.body.appendChild(s);
-        setTimeout(() => s.remove(), 1100);
-      }
-    }
-
-    nextBtn.addEventListener('click', (e) => {
-      idx = (idx + 1) % quotes.length;
-      quoteEl.classList.add('fade');
-      setTimeout(() => {
-        quoteEl.textContent = quotes[idx];
-        quoteEl.classList.remove('fade');
-      }, 180);
-      burst(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2);
-    });
-
-    copyBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(quoteEl.textContent);
-        copyBtn.textContent = 'کۆپی کرا ✓';
-        setTimeout(() => copyBtn.textContent = 'کۆپی وتە', 1400);
-      } catch {}
-    });
-
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js');
-    }
+    renderList();
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');
   </script>
 </body>
 </html>
